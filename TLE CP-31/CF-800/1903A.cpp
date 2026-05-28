@@ -158,25 +158,19 @@ bool cmp(const pii &a, const pii &b){
 
 // ===================== MAIN =====================
 void solve(){
-    int n, x;
-    cin >> n >> x;
-
-    vector<int> a(n);
-
-    for(int i = 0; i < n; ++i)
-        cin >> a[i];
-
-    int ans = a[0];
-
-    for(int i = 1; i < n; ++i){
-        ans = max(ans, a[i] - a[i-1]);
-    }
-
-    ans = max(ans, 2 * (x - a[n-1]));
-
-    cout << ans << endl;
+    int n, k; cin >> n >> k;
+	    
+	    vector<int> a(n);
+        
+        for(int i=0; i<n; ++i){
+            cin >> a[i];
+        }
+        if(is_sorted(a.begin(), a.end()) || k>1) {
+            cout << "YES" << endl;
+            return;
+        }
+        if(k<=1) cout << "NO" << endl;
 }
-
 int main(){
     fastio();
 
